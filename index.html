@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Met999 Gaming Platform</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #102719;
+  color: white;
+}
+
+header {
+  background: #087a35;
+  padding: 20px;
+  text-align: center;
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: bold;
+  color: #ffdf00;
+}
+
+nav {
+  background: #16452b;
+  padding: 15px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 10px;
+}
+
+.hero {
+  text-align: center;
+  padding: 75px 15px;
+}
+
+.hero h1 {
+  color: #ffdf00;
+  font-size: 38px;
+}
+
+.hero p {
+  font-size: 18px;
+}
+
+button {
+  background: #ffdf00;
+  color: #12351e;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.games {
+  padding: 30px 15px;
+  text-align: center;
+}
+
+.card {
+  background: #205b35;
+  margin: 15px auto;
+  padding: 25px;
+  border-radius: 12px;
+  max-width: 350px;
+}
+
+.card h2 {
+  color: #ffdf00;
+}
+
+footer {
+  background: #087a35;
+  padding: 20px;
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MET999</div>
+  <p>Welcome to Met999 Gaming Platform</p>
+</header>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#games">Games</a>
+  <a href="#about">About</a>
+</nav>
+
+<section class="hero">
+  <h1>Welcome to MET999</h1>
+  <p>Your Gaming World Starts Here!</p>
+  <button onclick="document.getElementById('games').scrollIntoView()">
+    Explore Games
+  </button>
+</section>
+
+<section class="games" id="games">
+  <h1>Our Games</h1>
+
+  <div class="card">
+    <h2>🎮 Action Games</h2>
+    <p>Discover exciting action games.</p>
+  </div>
+
+  <div class="card">
+    <h2>🏆 Sports Games</h2>
+    <p>Enjoy your favorite sports games.</p>
+  </div>
+
+  <div class="card">
+    <h2>🧩 Puzzle Games</h2>
+    <p>Challenge your mind with puzzles.</p>
+  </div>
+</section>
+
+<section class="games" id="about">
+  <h1>About Met999</h1>
+  <p>Met999 is your gaming destination.</p>
+</section>
+
+<footer>
+  <p>© 2026 Met999. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
