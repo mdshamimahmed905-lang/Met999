@@ -2,142 +2,123 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Met999 Gaming Platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Met999 Golden Game</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#302000,#806000,#f5c400);
+color:white;
+text-align:center;
+min-height:100vh;
+padding:20px;
 }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #102719;
-  color: white;
+.container{
+max-width:430px;
+margin:20px auto;
+background:#241900;
+border:3px solid gold;
+border-radius:25px;
+padding:20px;
+box-shadow:0 0 25px gold;
 }
-
-header {
-  background: #087a35;
-  padding: 20px;
-  text-align: center;
+h1{color:#ffd700}
+.girl{font-size:100px;margin:15px}
+button{
+background:linear-gradient(45deg,#ffd700,#ffec8b);
+color:#382600;
+border:2px solid white;
+border-radius:15px;
+padding:13px 25px;
+font-size:18px;
+font-weight:bold;
+margin:8px;
 }
-
-.logo {
-  font-size: 32px;
-  font-weight: bold;
-  color: #ffdf00;
+#target{
+font-size:55px;
+cursor:pointer;
+margin:25px;
 }
-
-nav {
-  background: #16452b;
-  padding: 15px;
-  text-align: center;
+.info{
+display:flex;
+justify-content:space-around;
+font-size:19px;
+color:#ffdf50;
 }
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin: 10px;
-}
-
-.hero {
-  text-align: center;
-  padding: 75px 15px;
-}
-
-.hero h1 {
-  color: #ffdf00;
-  font-size: 38px;
-}
-
-.hero p {
-  font-size: 18px;
-}
-
-button {
-  background: #ffdf00;
-  color: #12351e;
-  border: none;
-  padding: 14px 28px;
-  border-radius: 8px;
-  font-size: 17px;
-  font-weight: bold;
-}
-
-.games {
-  padding: 30px 15px;
-  text-align: center;
-}
-
-.card {
-  background: #205b35;
-  margin: 15px auto;
-  padding: 25px;
-  border-radius: 12px;
-  max-width: 350px;
-}
-
-.card h2 {
-  color: #ffdf00;
-}
-
-footer {
-  background: #087a35;
-  padding: 20px;
-  text-align: center;
-}
+#message{color:#ffd700;font-size:19px}
 </style>
 </head>
 
 <body>
+<div class="container">
 
-<header>
-  <div class="logo">MET999</div>
-  <p>Welcome to Met999 Gaming Platform</p>
-</header>
+<h1>💛 Met999 💛</h1>
+<h2>Golden Game</h2>
 
-<nav>
-  <a href="#">Home</a>
-  <a href="#games">Games</a>
-  <a href="#about">About</a>
-</nav>
+<div class="girl">👧</div>
 
-<section class="hero">
-  <h1>Welcome to MET999</h1>
-  <p>Your Gaming World Starts Here!</p>
-  <button onclick="document.getElementById('games').scrollIntoView()">
-    Explore Games
-  </button>
-</section>
+<h3>স্বাগতম আমাদের গোল্ডেন গেমে!</h3>
 
-<section class="games" id="games">
-  <h1>Our Games</h1>
+<div class="info">
+<div>স্কোর: <span id="score">0</span></div>
+<div>সময়: <span id="time">30</span></div>
+</div>
 
-  <div class="card">
-    <h2>🎮 Action Games</h2>
-    <p>Discover exciting action games.</p>
-  </div>
+<div id="target" onclick="hit()">🌟</div>
 
-  <div class="card">
-    <h2>🏆 Sports Games</h2>
-    <p>Enjoy your favorite sports games.</p>
-  </div>
+<p id="message">খেলা শুরু করতে নিচে চাপ দিন!</p>
 
-  <div class="card">
-    <h2>🧩 Puzzle Games</h2>
-    <p>Challenge your mind with puzzles.</p>
-  </div>
-</section>
+<button onclick="startGame()">খেলা শুরু</button>
+<button onclick="location.reload()">আবার খেলুন</button>
 
-<section class="games" id="about">
-  <h1>About Met999</h1>
-  <p>Met999 is your gaming destination.</p>
-</section>
+<p>🏆 Met999 Golden Game 🏆</p>
 
-<footer>
-  <p>© 2026 Met999. All Rights Reserved.</p>
-</footer>
+</div>
+
+<script>
+let score=0;
+let time=30;
+let timer;
+let playing=false;
+
+function startGame(){
+if(playing)return;
+
+score=0;
+time=30;
+playing=true;
+
+document.getElementById("score").textContent=score;
+document.getElementById("time").textContent=time;
+document.getElementById("message").textContent="তারকায় চাপ দিয়ে পয়েন্ট অর্জন করো!";
+
+timer=setInterval(function(){
+time--;
+document.getElementById("time").textContent=time;
+
+if(time<=0){
+clearInterval(timer);
+playing=false;
+document.getElementById("message").textContent=
+"খেলা শেষ! তোমার স্কোর: "+score;
+}
+},1000);
+}
+
+function hit(){
+if(!playing)return;
+
+score++;
+document.getElementById("score").textContent=score;
+
+let stars=["🌟","⭐","💛","✨"];
+document.getElementById("target").textContent=
+stars[Math.floor(Math.random()*stars.length)];
+}
+</script>
 
 </body>
 </html>
